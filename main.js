@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, dialog } = require('electron');
+const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const path = require('path');
 
@@ -33,6 +33,17 @@ function createWindow(){
   Menu.setApplicationMenu(null);
 
   mainWindow.loadURL(APP_URL);
+
+  // Any link the app opens in a new tab (window.open, target="_blank" — the
+  // WhatsApp Web share fallback, the "get a key" WhatsApp link, the app-link
+  // on statements) would otherwise spawn a second bare, cookie-less Electron
+  // window with no browser chrome — meaning a fresh WhatsApp Web QR login
+  // every time. Sending it to the person's actual default browser instead
+  // means it lands somewhere they're likely already signed in.
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    shell.openExternal(url);
+    return { action: 'deny' };
+  });
 
   mainWindow.on('closed', () => { mainWindow = null; });
 }
