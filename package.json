@@ -1,6 +1,6 @@
 {
   "name": "sterling-ledger-desktop",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Sterling Ledger desktop app — a thin native window around the live web app, with auto-update.",
   "main": "main.js",
   "private": true,
@@ -14,6 +14,7 @@
     "directories": {
       "output": "dist"
     },
+    "afterPack": "./afterPack.js",
     "files": [
       "main.js",
       "package.json"
@@ -41,7 +42,8 @@
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.1.0",
-    "png-to-ico": "^2.1.8"
+    "png-to-ico": "^2.1.8",
+    "rcedit": "^5.0.2"
   },
   "dependencies": {
     "electron-updater": "^6.3.0"
