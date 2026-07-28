@@ -1,0 +1,52 @@
+{
+  "name": "sterling-ledger-desktop",
+  "version": "1.0.0",
+  "description": "Sterling Ledger desktop app — a thin native window around the live web app, with auto-update.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.sterlingledger.desktop",
+    "productName": "Sterling Ledger",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sterlingledgerapp-commits",
+        "repo": "sterling-ledger-desktop"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "png-to-ico": "^2.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  }
+}
